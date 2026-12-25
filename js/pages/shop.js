@@ -1,0 +1,9 @@
+let filter='All',sort='name';
+const shopList=()=>Object.keys(SCENTS).filter(k=>filter==='All'||SCENTS[k].family===filter).sort((a,b)=>sort==='name'?SCENTS[a].name.localeCompare(SCENTS[b].name):SCENTS[a].price-SCENTS[b].price);
+Pages.shop={render:()=>`<section class="band"><h1>Shop</h1><p><br>${['All','Fresh','Floral','Warm'].map(f=>`<button class="btn${f===filter?'':' alt'}" data-filter="${f}">${f}</button> `).join('')}
+<select id="sort" aria-label="Sort"><option value="name">Sort by name</option><option value="price"${sort==='price'?' selected':''}>Price, low to high</option></select></p>${UI.grid(shopList())}</section>`};
+Pages.product={render:k=>{const s=SCENTS[k]||SCENTS[k='rose'];return`<section class="band split"><div class="viewer" id="stage" aria-label="3D bottle, drag to turn"></div><div><h1>${s.name}</h1><p>${s.family}, eau de parfum, 100 ml</p><h3>${money(s.price)}</h3><p><br>${s.line}</p><p><br>Best for: ${WEAR[k][0]}<br>Strength: ${WEAR[k][1]}</p><p><br><button class="btn" data-add="${k}">Add to cart</button> ${STORE.whatsapp?`<a class="btn alt" href="https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent('I would like to order '+s.name)}" target="_blank" rel="noopener">Order on WhatsApp</a>`:''}</p></div></section>
+<section class="band sand"><h2>You may also like</h2>${UI.grid(Object.keys(SCENTS).filter(x=>x!==k).slice(0,4))}</section>`},
+mount(k){k=SCENTS[k]?k:'rose';Stage.use('#stage','#24171d');const v=document.querySelector('#stage');let yaw=.3,x=null;
+v.onpointerdown=e=>{x=e.clientX;v.setPointerCapture(e.pointerId)};v.onpointerup=v.onpointercancel=()=>x=null;v.onpointermove=e=>{if(x!==null){yaw+=(e.clientX-x)*.012;x=e.clientX}};
+return()=>{morph(k,k,0);if(x===null&&!calm)yaw+=.004;rig.position.set(0,0,0);rig.scale.setScalar(Math.min(1.15,cam.aspect*1.8));spin.rotation.set(0,yaw,0);slosh(yaw)}}};

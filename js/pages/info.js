@@ -1,0 +1,2 @@
+Pages.about={render:()=>`<section class="band wine"><h1>Our story</h1><p>Placeholder copy: tell how Highland began, who blends the perfumes and where.</p></section><section class="band split"><img src="${THUMBS.amber}" alt="Elgon Amber bottle"><div><h2>Rested before bottling</h2><p>Each blend is given time, so the sharp edges settle and the base notes come forward.</p></div></section>`};
+Pages.contact={render:()=>`<section class="band"><h1>Contact</h1><p>Add your shop address, phone number and opening hours here.</p></section>`};
